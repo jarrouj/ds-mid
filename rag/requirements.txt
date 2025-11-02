@@ -1,0 +1,21 @@
+# Core dependencies
+python-dotenv
+pydantic
+fastapi
+uvicorn
+
+# LLM / RAG frameworks
+langchain
+openai
+
+# Vector storage and similarity search
+faiss-cpu     # if using FAISS
+# chromadb    # (optional) uncomment if you use ChromaDB instead
+
+# Data handling
+numpy
+pandas
+
+# Optional: if you use PDFs or documents
+tiktoken
+PyMuPDF

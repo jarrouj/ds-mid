@@ -1,0 +1,64 @@
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: kafka-worker
+# spec:
+#   replicas: 2                      # run 2 workers for redundancy
+#   selector:
+#     matchLabels:
+#       app: kafka-worker
+#   template:
+#     metadata:
+#       labels:
+#         app: kafka-worker
+#     spec:
+#       containers:
+#         - name: kafka-worker
+#           image: your_dockerhub_username/kafka-worker:latest
+#           command: ["python", "scraper/kafka_worker.py"]
+#           env:
+#             - name: KAFKA_BOOTSTRAP
+#               value: "kafka:9092"
+#             - name: KAFKA_TOPIC
+#               value: "scrape-urls"
+#             - name: MONGO_URI
+#               value: "mongodb://mongo:27017"
+#           ports:
+#             - containerPort: 8000
+#           resources:
+#             limits:
+#               cpu: "500m"
+#               memory: "512Mi"
+#           restartPolicy: Always      # (default, but explicit here)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-worker
+spec:
+  replicas: 3  # You can adjust this for scaling
+  selector:
+    matchLabels:
+      app: kafka-worker
+  template:
+    metadata:
+      labels:
+        app: kafka-worker
+    spec:
+      containers:
+        - name: kafka-worker
+          image: jarrouj/midterm-ds-scraper:latest
+          command: ["python", "scraper/kafka_worker.py"]
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: "kafka:9092"
+            - name: KAFKA_TOPIC
+              value: "scrape-urls"
+            - name: MONGO_URI
+              value: "mongodb://mongo:27017"
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      restartPolicy: Always

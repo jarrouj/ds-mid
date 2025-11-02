@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pymongo
+kafka-python
+requests
+beautifulsoup4
+ray
+langchain
+langchain-community
+langchain-openai
+python-dotenv
+slowapi
+prometheus-client
+faiss-cpu
